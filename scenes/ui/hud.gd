@@ -565,6 +565,7 @@ func _build_touch_controls() -> void:
 	_touch_controls = Control.new()
 	_touch_controls.set_script(TouchControlsScript)
 	$Root.add_child(_touch_controls)
+	_touch_controls.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	$Root.move_child(_touch_controls, shop_overlay.get_index())
 	_touch_controls.connect("map_pressed", func():
 		if not GameState.is_shop_open and not GameState.is_paused and not GameState.is_transitioning:
