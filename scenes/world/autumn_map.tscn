@@ -1,0 +1,334 @@
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="Script" path="res://scripts/world_controller.gd" id="1_ctrl"]
+[ext_resource type="TileSet" path="res://resources/main_tileset.tres" id="2_tileset"]
+[ext_resource type="Script" path="res://scripts/map_builder.gd" id="3_builder"]
+[ext_resource type="Script" path="res://scripts/animated_prop.gd" id="4_anim"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy.tscn" id="7_enemy"]
+[ext_resource type="Script" path="res://scripts/map_portal.gd" id="8_portal"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/naruto_boss.tscn" id="28_boss"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/autumn/bg_layer_5.png" id="9_bg5"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/autumn/bg_layer_4.png" id="10_bg4"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/autumn/bg_layer_3.png" id="11_bg3"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/autumn/bg_castle.png" id="12_castle"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/autumn/bg_layer_2.png" id="13_bg2"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/autumn/bg_layer_1.png" id="14_bg1"]
+[ext_resource type="Texture2D" path="res://assets/props/tree_1.png" id="15_tree1"]
+[ext_resource type="Texture2D" path="res://assets/props/tree_2.png" id="16_tree2"]
+[ext_resource type="Texture2D" path="res://assets/props/weeping_willow_1.png" id="17_willow"]
+[ext_resource type="Texture2D" path="res://assets/props/angel_statue.png" id="18_statue"]
+[ext_resource type="Texture2D" path="res://assets/props/ores.png" id="19_ores"]
+[ext_resource type="Texture2D" path="res://assets/props/large_tent.png" id="20_tent"]
+[ext_resource type="Texture2D" path="res://assets/props/alchemy_decor.png" id="21_alchemy"]
+[ext_resource type="Texture2D" path="res://assets/props/tall_grass.png" id="22_grass"]
+[ext_resource type="Texture2D" path="res://assets/animated/campfire_sheet.png" id="23_campfire"]
+[ext_resource type="Texture2D" path="res://assets/animated/torch.png" id="24_torch"]
+[ext_resource type="Texture2D" path="res://assets/animated/portal_sheet.png" id="25_portal"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cloud4.png" id="26_cloud4"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cloud5.png" id="27_cloud5"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_left"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_right"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_portal"]
+size = Vector2(40, 240)
+
+[node name="AutumnMap" type="Node2D"]
+script = ExtResource("1_ctrl")
+map_title = "MAP 2: RUNG MUA THU & PHE TICH"
+left_spawn = Vector2(110, 300)
+right_spawn = Vector2(2760, 300)
+
+[node name="ParallaxBackground" type="Node2D" parent="."]
+
+[node name="SkyLayer" type="Parallax2D" parent="ParallaxBackground"]
+z_index = -60
+scroll_scale = Vector2(0.05, 0.05)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/SkyLayer"]
+position = Vector2(0, -10)
+scale = Vector2(1, 1.35)
+texture = ExtResource("9_bg5")
+centered = false
+
+[node name="CloudsLayer" type="Parallax2D" parent="ParallaxBackground"]
+z_index = -55
+scroll_scale = Vector2(0.1, 0.08)
+
+[node name="Cloud1" type="Sprite2D" parent="ParallaxBackground/CloudsLayer"]
+position = Vector2(180, 58)
+texture = ExtResource("26_cloud4")
+
+[node name="Cloud2" type="Sprite2D" parent="ParallaxBackground/CloudsLayer"]
+position = Vector2(520, 46)
+texture = ExtResource("27_cloud5")
+
+[node name="Cloud3" type="Sprite2D" parent="ParallaxBackground/CloudsLayer"]
+position = Vector2(880, 62)
+texture = ExtResource("26_cloud4")
+
+[node name="FarMountains" type="Parallax2D" parent="ParallaxBackground"]
+z_index = -50
+scroll_scale = Vector2(0.16, 0.1)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FarMountains"]
+position = Vector2(0, 12)
+texture = ExtResource("10_bg4")
+centered = false
+
+[node name="MidHills" type="Parallax2D" parent="ParallaxBackground"]
+z_index = -40
+scroll_scale = Vector2(0.28, 0.14)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/MidHills"]
+position = Vector2(0, 18)
+texture = ExtResource("11_bg3")
+centered = false
+
+[node name="Castle" type="Parallax2D" parent="ParallaxBackground"]
+z_index = -35
+scroll_scale = Vector2(0.35, 0.16)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Castle"]
+position = Vector2(0, 22)
+texture = ExtResource("12_castle")
+centered = false
+
+[node name="FarForest" type="Parallax2D" parent="ParallaxBackground"]
+z_index = -30
+scroll_scale = Vector2(0.45, 0.2)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FarForest"]
+position = Vector2(0, 26)
+texture = ExtResource("13_bg2")
+centered = false
+
+[node name="NearForest" type="Parallax2D" parent="ParallaxBackground"]
+z_index = -20
+scroll_scale = Vector2(0.6, 0.24)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/NearForest"]
+position = Vector2(0, 32)
+texture = ExtResource("14_bg1")
+centered = false
+
+[node name="PropsBehind" type="Node2D" parent="."]
+z_index = -5
+
+[node name="TreeStart" type="Sprite2D" parent="PropsBehind"]
+position = Vector2(220, 216)
+texture = ExtResource("15_tree1")
+
+[node name="LargeTent" type="Sprite2D" parent="PropsBehind"]
+position = Vector2(360, 256)
+texture = ExtResource("20_tent")
+
+[node name="WeepingWillow1" type="Sprite2D" parent="PropsBehind"]
+position = Vector2(640, 192)
+texture = ExtResource("17_willow")
+
+[node name="TreeMid" type="Sprite2D" parent="PropsBehind"]
+position = Vector2(960, 216)
+texture = ExtResource("16_tree2")
+
+[node name="AngelStatue1" type="Sprite2D" parent="PropsBehind"]
+position = Vector2(1260, 224)
+texture = ExtResource("18_statue")
+
+[node name="AlchemyDecor" type="Sprite2D" parent="PropsBehind"]
+position = Vector2(1380, 224)
+texture = ExtResource("21_alchemy")
+
+[node name="OreGold" type="Sprite2D" parent="PropsBehind"]
+position = Vector2(1680, 256)
+texture = ExtResource("19_ores")
+region_enabled = true
+region_rect = Rect2(0, 64, 64, 64)
+
+[node name="OreCrystal" type="Sprite2D" parent="PropsBehind"]
+position = Vector2(1755, 256)
+texture = ExtResource("19_ores")
+region_enabled = true
+region_rect = Rect2(64, 64, 64, 64)
+
+[node name="WeepingWillow2" type="Sprite2D" parent="PropsBehind"]
+position = Vector2(2040, 224)
+texture = ExtResource("17_willow")
+
+[node name="AngelStatue2" type="Sprite2D" parent="PropsBehind"]
+position = Vector2(2420, 256)
+texture = ExtResource("18_statue")
+
+[node name="TreeEnd" type="Sprite2D" parent="PropsBehind"]
+position = Vector2(2660, 216)
+texture = ExtResource("15_tree1")
+
+[node name="AnimatedProps" type="Node2D" parent="."]
+z_index = -2
+
+[node name="Campfire1" type="Sprite2D" parent="AnimatedProps"]
+position = Vector2(420, 304)
+texture = ExtResource("23_campfire")
+hframes = 5
+vframes = 8
+script = ExtResource("4_anim")
+start_frame = 0
+end_frame = 39
+fps = 12.0
+
+[node name="Torch1" type="Sprite2D" parent="AnimatedProps"]
+position = Vector2(1200, 240)
+texture = ExtResource("24_torch")
+hframes = 6
+vframes = 4
+frame = 6
+script = ExtResource("4_anim")
+start_frame = 6
+end_frame = 11
+fps = 9.0
+
+[node name="PortalRuin" type="Sprite2D" parent="AnimatedProps"]
+position = Vector2(1320, 224)
+texture = ExtResource("25_portal")
+hframes = 10
+script = ExtResource("4_anim")
+start_frame = 0
+end_frame = 9
+fps = 10.0
+
+[node name="Torch2" type="Sprite2D" parent="AnimatedProps"]
+position = Vector2(1450, 240)
+texture = ExtResource("24_torch")
+hframes = 6
+vframes = 4
+frame = 6
+script = ExtResource("4_anim")
+start_frame = 6
+end_frame = 11
+fps = 9.0
+
+[node name="Campfire2" type="Sprite2D" parent="AnimatedProps"]
+position = Vector2(2340, 272)
+texture = ExtResource("23_campfire")
+hframes = 5
+vframes = 8
+script = ExtResource("4_anim")
+start_frame = 0
+end_frame = 39
+fps = 12.0
+
+[node name="TerrainLayer" type="TileMapLayer" parent="."]
+z_index = 0
+tile_set = ExtResource("2_tileset")
+script = ExtResource("3_builder")
+map_preset = "autumn"
+
+[node name="PropsForeground" type="Node2D" parent="."]
+z_index = 15
+
+[node name="Grass1" type="Sprite2D" parent="PropsForeground"]
+position = Vector2(290, 304)
+texture = ExtResource("22_grass")
+
+[node name="Grass2" type="Sprite2D" parent="PropsForeground"]
+position = Vector2(1010, 304)
+texture = ExtResource("22_grass")
+
+[node name="Grass3" type="Sprite2D" parent="PropsForeground"]
+position = Vector2(2100, 304)
+texture = ExtResource("22_grass")
+
+[node name="WorldBounds" type="StaticBody2D" parent="."]
+
+[node name="LeftWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(4, 200)
+shape = SubResource("WorldBoundaryShape2D_left")
+
+[node name="RightWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(2876, 200)
+shape = SubResource("WorldBoundaryShape2D_right")
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+position = Vector2(110, 300)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Mushroom1" parent="Enemies" instance=ExtResource("7_enemy")]
+position = Vector2(610, 286)
+enemy_type = "mushroom"
+difficulty_scale = 1.3
+patrol_distance = 70.0
+
+[node name="FlyingEye1" parent="Enemies" instance=ExtResource("7_enemy")]
+position = Vector2(880, 220)
+enemy_type = "flying_eye"
+difficulty_scale = 1.3
+patrol_distance = 95.0
+
+[node name="Skeleton1" parent="Enemies" instance=ExtResource("7_enemy")]
+position = Vector2(1280, 254)
+enemy_type = "skeleton"
+difficulty_scale = 1.35
+patrol_distance = 80.0
+
+[node name="Goblin1" parent="Enemies" instance=ExtResource("7_enemy")]
+position = Vector2(1640, 286)
+enemy_type = "goblin"
+difficulty_scale = 1.35
+patrol_distance = 75.0
+
+[node name="FlyingEye2" parent="Enemies" instance=ExtResource("7_enemy")]
+position = Vector2(1980, 225)
+enemy_type = "flying_eye"
+difficulty_scale = 1.4
+patrol_distance = 100.0
+
+[node name="SkeletonElite" parent="Enemies" instance=ExtResource("7_enemy")]
+position = Vector2(2180, 318)
+enemy_type = "skeleton"
+difficulty_scale = 1.4
+patrol_distance = 85.0
+is_elite = true
+
+[node name="HinataMiniBoss" parent="Enemies" instance=ExtResource("28_boss")]
+position = Vector2(2480, 286)
+boss_id = "hinata"
+
+[node name="LeftPortal" type="Area2D" parent="."]
+position = Vector2(28, 240)
+script = ExtResource("8_portal")
+target_scene = "res://scenes/world/main_map.tscn"
+spawn_side = "right"
+label_text = "<- MAP 1: LANG"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftPortal"]
+shape = SubResource("RectangleShape2D_portal")
+
+[node name="RightPortal" type="Area2D" parent="."]
+position = Vector2(2852, 240)
+script = ExtResource("8_portal")
+target_scene = "res://scenes/world/winter_map.tscn"
+spawn_side = "left"
+label_text = "MAP 3: DINH TUYET ->"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightPortal"]
+shape = SubResource("RectangleShape2D_portal")
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]

@@ -1,0 +1,101 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/character/male_skin.png" id="2_skin"]
+[ext_resource type="Texture2D" path="res://assets/character/male_pants.png" id="3_pants"]
+[ext_resource type="Texture2D" path="res://assets/character/male_boots.png" id="4_boots"]
+[ext_resource type="Texture2D" path="res://assets/character/male_shirt.png" id="5_shirt"]
+[ext_resource type="Texture2D" path="res://assets/character/male_hair.png" id="6_hair"]
+[ext_resource type="Texture2D" path="res://assets/character/male_sword.png" id="7_sword"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_player"]
+radius = 7.0
+height = 36.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sword"]
+size = Vector2(36, 30)
+
+[node name="Player" type="CharacterBody2D"]
+z_index = 10
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -18)
+shape = SubResource("CapsuleShape2D_player")
+
+[node name="Visuals" type="Node2D" parent="."]
+scale = Vector2(-1, 1)
+
+[node name="Skin" type="Sprite2D" parent="Visuals"]
+position = Vector2(0, -32)
+texture = ExtResource("2_skin")
+hframes = 10
+vframes = 7
+
+[node name="Pants" type="Sprite2D" parent="Visuals"]
+position = Vector2(0, -32)
+texture = ExtResource("3_pants")
+hframes = 10
+vframes = 7
+
+[node name="Boots" type="Sprite2D" parent="Visuals"]
+position = Vector2(0, -32)
+texture = ExtResource("4_boots")
+hframes = 10
+vframes = 7
+
+[node name="Shirt" type="Sprite2D" parent="Visuals"]
+position = Vector2(0, -32)
+texture = ExtResource("5_shirt")
+hframes = 10
+vframes = 7
+
+[node name="Hair" type="Sprite2D" parent="Visuals"]
+position = Vector2(0, -32)
+texture = ExtResource("6_hair")
+hframes = 10
+vframes = 7
+
+[node name="Sword" type="Sprite2D" parent="Visuals"]
+visible = false
+position = Vector2(0, -32)
+texture = ExtResource("7_sword")
+hframes = 10
+vframes = 7
+
+[node name="EquippedWeapon" type="Sprite2D" parent="Visuals"]
+visible = false
+
+[node name="WeaponPivot" type="Node2D" parent="Visuals"]
+z_index = 1
+position = Vector2(2, -19)
+
+[node name="WeaponSprite" type="Sprite2D" parent="Visuals/WeaponPivot"]
+centered = false
+flip_h = true
+
+[node name="SlashArc" type="Polygon2D" parent="Visuals"]
+visible = false
+z_index = 2
+position = Vector2(-10, -22)
+color = Color(0.9, 0.95, 1, 0.85)
+polygon = PackedVector2Array(-4, -18, -20, -10, -26, 2, -16, 12, -2, 16, -12, 8, -16, 0, -10, -10)
+
+[node name="AttackArea" type="Area2D" parent="Visuals"]
+position = Vector2(-24, -20)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visuals/AttackArea"]
+shape = SubResource("RectangleShape2D_sword")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -38)
+limit_left = 0
+limit_top = -100
+limit_right = 2880
+limit_bottom = 448
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0

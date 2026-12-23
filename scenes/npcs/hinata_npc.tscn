@@ -1,0 +1,47 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/npcs/hinata_npc.gd" id="1_npc_script"]
+[ext_resource type="Texture2D" path="res://assets/naruto/hinata/00.png" id="2_hinata_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npc"]
+size = Vector2(76, 64)
+
+[node name="HinataNPC" type="Area2D"]
+z_index = 6
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_npc_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_npc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -24)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("2_hinata_tex")
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -45.0
+offset_top = -60.0
+offset_right = 45.0
+offset_bottom = -46.0
+theme_override_colors/font_color = Color(0.75, 0.9, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "NPC HINATA"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="."]
+visible = false
+offset_left = -75.0
+offset_top = -76.0
+offset_right = 75.0
+offset_bottom = -60.0
+theme_override_colors/font_color = Color(1, 0.95, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 9
+text = "[E] Shop Vu Khi & Nhiem Vu"
+horizontal_alignment = 1

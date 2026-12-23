@@ -1,0 +1,446 @@
+[gd_scene format=4 uid="uid://lx0nfx4j48ms"]
+
+[ext_resource type="Script" uid="uid://h6f6cs4825gg" path="res://scripts/world_controller.gd" id="1_main_script"]
+[ext_resource type="TileSet" uid="uid://dyf3jpr70lngh" path="res://resources/main_tileset.tres" id="2_tileset"]
+[ext_resource type="Script" uid="uid://2biyg4qlfbfq" path="res://scripts/map_builder.gd" id="3_map_builder"]
+[ext_resource type="Script" uid="uid://iig3rqtejm3l" path="res://scripts/animated_prop.gd" id="4_anim_prop"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6_hud"]
+[ext_resource type="Texture2D" uid="uid://cbxoixjj383om" path="res://assets/backgrounds/bg_layer_5.png" id="7_bg5"]
+[ext_resource type="Texture2D" uid="uid://d1lymsi6sy3n2" path="res://assets/backgrounds/bg_layer_4.png" id="8_bg4"]
+[ext_resource type="Texture2D" uid="uid://cqo2q1kb1gjgl" path="res://assets/backgrounds/bg_layer_3.png" id="9_bg3"]
+[ext_resource type="Texture2D" uid="uid://5aaq8see5lbw" path="res://assets/backgrounds/bg_castle.png" id="10_bg_castle"]
+[ext_resource type="Texture2D" uid="uid://ddj7m0cafkl6e" path="res://assets/backgrounds/bg_layer_2.png" id="11_bg2"]
+[ext_resource type="Texture2D" uid="uid://bgyb8aa00pq1f" path="res://assets/backgrounds/bg_layer_1.png" id="12_bg1"]
+[ext_resource type="Texture2D" uid="uid://l43u71m8w2cg" path="res://assets/backgrounds/sun.png" id="13_sun"]
+[ext_resource type="Texture2D" uid="uid://cetl7dpuue7ec" path="res://assets/backgrounds/cloud2.png" id="14_cloud2"]
+[ext_resource type="Texture2D" uid="uid://c1tr8bk64itqc" path="res://assets/backgrounds/cloud4.png" id="15_cloud4"]
+[ext_resource type="Texture2D" uid="uid://dxnlk18k56duu" path="res://assets/backgrounds/cloud5.png" id="16_cloud5"]
+[ext_resource type="Texture2D" uid="uid://cpqf2kpnq1fp7" path="res://assets/backgrounds/hot_air_balloon.png" id="17_balloon"]
+[ext_resource type="Texture2D" uid="uid://irqlq2noeuex" path="res://assets/tiles/house_tiles.png" id="18_house"]
+[ext_resource type="Texture2D" uid="uid://cabdlfeal0nac" path="res://assets/props/large_tent.png" id="19_large_tent"]
+[ext_resource type="Texture2D" uid="uid://cx51cpa562irh" path="res://assets/props/small_tent.png" id="20_small_tent"]
+[ext_resource type="Texture2D" uid="uid://d07lrymu0mwst" path="res://assets/props/birch_1.png" id="21_birch1"]
+[ext_resource type="Texture2D" uid="uid://ihwc4p5xd1v7" path="res://assets/props/birch_2.png" id="22_birch2"]
+[ext_resource type="Texture2D" uid="uid://dluqqbjm0qunu" path="res://assets/props/birch_3.png" id="23_birch3"]
+[ext_resource type="Texture2D" uid="uid://d11hqv8y8vtkj" path="res://assets/props/large_pine_tree.png" id="24_large_pine"]
+[ext_resource type="Texture2D" uid="uid://hojiso5by85i" path="res://assets/props/flowering_tree.png" id="25_flowering"]
+[ext_resource type="Texture2D" uid="uid://c5m7tang730wj" path="res://assets/props/tree_1.png" id="26_tree1"]
+[ext_resource type="Texture2D" uid="uid://uhypyt3637mx" path="res://assets/props/tree_2.png" id="27_tree2"]
+[ext_resource type="Texture2D" uid="uid://dq7ijwwbihgwt" path="res://assets/props/weeping_willow_1.png" id="28_willow"]
+[ext_resource type="Texture2D" uid="uid://cypxcha4y25um" path="res://assets/props/angel_statue.png" id="29_statue"]
+[ext_resource type="Texture2D" uid="uid://cy155e8u2witj" path="res://assets/props/ores.png" id="30_ores"]
+[ext_resource type="Texture2D" uid="uid://r27vrw686c0s" path="res://assets/props/tall_grass.png" id="31_tall_grass"]
+[ext_resource type="Texture2D" uid="uid://daabooe6ibsgq" path="res://assets/props/wheat.png" id="32_wheat"]
+[ext_resource type="Texture2D" uid="uid://hx3yc7rdtenl" path="res://assets/props/bonsai.png" id="33_bonsai"]
+[ext_resource type="Texture2D" uid="uid://cesyxp3q6dddh" path="res://assets/animated/campfire_sheet.png" id="34_campfire"]
+[ext_resource type="Texture2D" uid="uid://denwp6wf4savq" path="res://assets/animated/cooking_area.png" id="35_cooking"]
+[ext_resource type="Texture2D" uid="uid://csdqtk3w8hr3d" path="res://assets/animated/furnace_and_sawmill.png" id="36_furnace"]
+[ext_resource type="Texture2D" uid="uid://3vv3ef170gyw" path="res://assets/animated/torch.png" id="37_torch"]
+[ext_resource type="Texture2D" uid="uid://b0sfabjit4lb3" path="res://assets/animated/portal_sheet.png" id="38_portal"]
+[ext_resource type="Texture2D" uid="uid://bj1ws350ekvrt" path="res://assets/animated/boat.png" id="39_boat"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy.tscn" id="40_enemy"]
+[ext_resource type="Script" uid="uid://iv07edmuni3v" path="res://scripts/map_portal.gd" id="41_portal"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/hinata_npc.tscn" id="42_hinata_npc"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_left"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_right"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_portal"]
+size = Vector2(40, 220)
+
+[node name="MainMap" type="Node2D" unique_id=389379889]
+script = ExtResource("1_main_script")
+left_spawn = Vector2(220, 300)
+has_lake = true
+
+[node name="ParallaxBackground" type="Node2D" parent="." unique_id=1330585977]
+
+[node name="SkyLayer" type="Parallax2D" parent="ParallaxBackground" unique_id=602394778]
+z_index = -60
+scroll_scale = Vector2(0.05, 0.05)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/SkyLayer" unique_id=37045852]
+position = Vector2(0, -10)
+scale = Vector2(1, 1.35)
+texture = ExtResource("7_bg5")
+centered = false
+
+[node name="SkyPropsLayer" type="Parallax2D" parent="ParallaxBackground" unique_id=2130775922]
+z_index = -55
+scroll_scale = Vector2(0.1, 0.08)
+
+[node name="Sun" type="Sprite2D" parent="ParallaxBackground/SkyPropsLayer" unique_id=303849462]
+position = Vector2(540, 56)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("13_sun")
+
+[node name="Cloud1" type="Sprite2D" parent="ParallaxBackground/SkyPropsLayer" unique_id=1348241431]
+position = Vector2(140, 62)
+texture = ExtResource("15_cloud4")
+
+[node name="Cloud2" type="Sprite2D" parent="ParallaxBackground/SkyPropsLayer" unique_id=1275296016]
+position = Vector2(360, 48)
+texture = ExtResource("16_cloud5")
+
+[node name="Cloud3" type="Sprite2D" parent="ParallaxBackground/SkyPropsLayer" unique_id=473256978]
+position = Vector2(680, 74)
+texture = ExtResource("14_cloud2")
+
+[node name="Cloud4" type="Sprite2D" parent="ParallaxBackground/SkyPropsLayer" unique_id=2140999693]
+position = Vector2(920, 52)
+texture = ExtResource("16_cloud5")
+
+[node name="HotAirBalloon" type="Sprite2D" parent="ParallaxBackground/SkyPropsLayer" unique_id=944649608]
+position = Vector2(450, 78.56673)
+texture = ExtResource("17_balloon")
+
+[node name="FarMountainsLayer" type="Parallax2D" parent="ParallaxBackground" unique_id=1809886907]
+z_index = -50
+scroll_scale = Vector2(0.16, 0.1)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FarMountainsLayer" unique_id=691761105]
+position = Vector2(0, 12)
+texture = ExtResource("8_bg4")
+centered = false
+
+[node name="MidHillsLayer" type="Parallax2D" parent="ParallaxBackground" unique_id=707011069]
+z_index = -40
+scroll_scale = Vector2(0.28, 0.14)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/MidHillsLayer" unique_id=1793611307]
+position = Vector2(0, 18)
+texture = ExtResource("9_bg3")
+centered = false
+
+[node name="CastleLayer" type="Parallax2D" parent="ParallaxBackground" unique_id=1411393989]
+z_index = -35
+scroll_scale = Vector2(0.35, 0.16)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/CastleLayer" unique_id=549189000]
+position = Vector2(0, 22)
+texture = ExtResource("10_bg_castle")
+centered = false
+
+[node name="FarForestLayer" type="Parallax2D" parent="ParallaxBackground" unique_id=1858671410]
+z_index = -30
+scroll_scale = Vector2(0.45, 0.2)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FarForestLayer" unique_id=976407679]
+position = Vector2(0, 26)
+texture = ExtResource("11_bg2")
+centered = false
+
+[node name="NearForestLayer" type="Parallax2D" parent="ParallaxBackground" unique_id=907518612]
+z_index = -20
+scroll_scale = Vector2(0.6, 0.24)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/NearForestLayer" unique_id=591296704]
+position = Vector2(0, 32)
+texture = ExtResource("12_bg1")
+centered = false
+
+[node name="PropsBehind" type="Node2D" parent="." unique_id=425644659]
+z_index = -5
+
+[node name="StoneHouse" type="Sprite2D" parent="PropsBehind" unique_id=615521335]
+position = Vector2(28, 126)
+texture = ExtResource("18_house")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 224, 194)
+
+[node name="LargeTent" type="Sprite2D" parent="PropsBehind" unique_id=140079615]
+position = Vector2(315, 256)
+texture = ExtResource("19_large_tent")
+
+[node name="SmallTent" type="Sprite2D" parent="PropsBehind" unique_id=321426958]
+position = Vector2(700, 288)
+texture = ExtResource("20_small_tent")
+
+[node name="Bonsai" type="Sprite2D" parent="PropsBehind" unique_id=252337411]
+position = Vector2(656, 192)
+texture = ExtResource("33_bonsai")
+
+[node name="LargePine1" type="Sprite2D" parent="PropsBehind" unique_id=12545449]
+position = Vector2(910, 200)
+texture = ExtResource("24_large_pine")
+
+[node name="Birch1" type="Sprite2D" parent="PropsBehind" unique_id=725747775]
+position = Vector2(980, 232)
+texture = ExtResource("21_birch1")
+
+[node name="Tree1" type="Sprite2D" parent="PropsBehind" unique_id=1384150646]
+position = Vector2(1110, 152)
+texture = ExtResource("26_tree1")
+
+[node name="Birch2" type="Sprite2D" parent="PropsBehind" unique_id=435277119]
+position = Vector2(1205, 200)
+texture = ExtResource("22_birch2")
+
+[node name="LargePine2" type="Sprite2D" parent="PropsBehind" unique_id=1969272342]
+position = Vector2(1330, 200)
+texture = ExtResource("24_large_pine")
+
+[node name="Birch3" type="Sprite2D" parent="PropsBehind" unique_id=961332048]
+position = Vector2(1400, 232)
+texture = ExtResource("23_birch3")
+
+[node name="WeepingWillow" type="Sprite2D" parent="PropsBehind" unique_id=1063906723]
+position = Vector2(1515, 224)
+texture = ExtResource("28_willow")
+
+[node name="OreCopper" type="Sprite2D" parent="PropsBehind" unique_id=415959336]
+position = Vector2(1660, 256)
+texture = ExtResource("30_ores")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 64)
+
+[node name="OreIron" type="Sprite2D" parent="PropsBehind" unique_id=1884096258]
+position = Vector2(1735, 256)
+texture = ExtResource("30_ores")
+region_enabled = true
+region_rect = Rect2(64, 0, 64, 64)
+
+[node name="AngelStatue" type="Sprite2D" parent="PropsBehind" unique_id=740122975]
+position = Vector2(1850, 224)
+texture = ExtResource("29_statue")
+
+[node name="OreGold" type="Sprite2D" parent="PropsBehind" unique_id=264969712]
+position = Vector2(1870, 128)
+texture = ExtResource("30_ores")
+region_enabled = true
+region_rect = Rect2(0, 64, 64, 64)
+
+[node name="OreCrystal" type="Sprite2D" parent="PropsBehind" unique_id=1610803276]
+position = Vector2(1930, 128)
+texture = ExtResource("30_ores")
+region_enabled = true
+region_rect = Rect2(64, 64, 64, 64)
+
+[node name="Tree2" type="Sprite2D" parent="PropsBehind" unique_id=840343835]
+position = Vector2(2120, 184)
+texture = ExtResource("27_tree2")
+
+[node name="FloweringTree" type="Sprite2D" parent="PropsBehind" unique_id=753734311]
+position = Vector2(2795, 264)
+texture = ExtResource("25_flowering")
+
+[node name="AnimatedProps" type="Node2D" parent="." unique_id=1432612846]
+z_index = -2
+
+[node name="TorchVillage" type="Sprite2D" parent="AnimatedProps" unique_id=1469033171]
+position = Vector2(268, 304)
+texture = ExtResource("37_torch")
+hframes = 6
+vframes = 4
+frame = 8
+script = ExtResource("4_anim_prop")
+start_frame = 6
+end_frame = 11
+fps = 9.0
+
+[node name="CookingArea" type="Sprite2D" parent="AnimatedProps" unique_id=1968796631]
+position = Vector2(405, 288)
+texture = ExtResource("35_cooking")
+hframes = 12
+script = ExtResource("4_anim_prop")
+end_frame = 11
+
+[node name="CampfireVillage" type="Sprite2D" parent="AnimatedProps" unique_id=251405190]
+position = Vector2(468, 304)
+texture = ExtResource("34_campfire")
+hframes = 5
+vframes = 8
+frame = 3
+script = ExtResource("4_anim_prop")
+end_frame = 39
+fps = 12.0
+
+[node name="Furnace" type="Sprite2D" parent="AnimatedProps" unique_id=1454836436]
+position = Vector2(540, 288)
+texture = ExtResource("36_furnace")
+hframes = 6
+vframes = 2
+script = ExtResource("4_anim_prop")
+
+[node name="Sawmill" type="Sprite2D" parent="AnimatedProps" unique_id=1594546317]
+position = Vector2(620, 288)
+texture = ExtResource("36_furnace")
+hframes = 6
+vframes = 2
+frame = 6
+script = ExtResource("4_anim_prop")
+start_frame = 6
+end_frame = 11
+
+[node name="CampfireForest" type="Sprite2D" parent="AnimatedProps" unique_id=1409052956]
+position = Vector2(1248, 144)
+texture = ExtResource("34_campfire")
+hframes = 5
+vframes = 8
+frame = 3
+script = ExtResource("4_anim_prop")
+end_frame = 39
+fps = 12.0
+
+[node name="TorchAltarLeft" type="Sprite2D" parent="AnimatedProps" unique_id=1360705544]
+position = Vector2(1904, 240)
+texture = ExtResource("37_torch")
+hframes = 6
+vframes = 4
+frame = 8
+script = ExtResource("4_anim_prop")
+start_frame = 6
+end_frame = 11
+fps = 9.0
+
+[node name="MagicPortal" type="Sprite2D" parent="AnimatedProps" unique_id=435485572]
+position = Vector2(1960, 224)
+texture = ExtResource("38_portal")
+hframes = 10
+frame = 6
+script = ExtResource("4_anim_prop")
+end_frame = 9
+fps = 10.0
+
+[node name="TorchAltarRight" type="Sprite2D" parent="AnimatedProps" unique_id=1975005308]
+position = Vector2(2016, 240)
+texture = ExtResource("37_torch")
+hframes = 6
+vframes = 4
+frame = 8
+script = ExtResource("4_anim_prop")
+start_frame = 6
+end_frame = 11
+fps = 9.0
+
+[node name="Boat" type="Sprite2D" parent="AnimatedProps" unique_id=64422592]
+position = Vector2(2520, 352)
+texture = ExtResource("39_boat")
+hframes = 10
+frame = 1
+script = ExtResource("4_anim_prop")
+end_frame = 9
+fps = 6.0
+
+[node name="CampfireIsland" type="Sprite2D" parent="AnimatedProps" unique_id=602052921]
+position = Vector2(2750, 304)
+texture = ExtResource("34_campfire")
+hframes = 5
+vframes = 8
+frame = 3
+script = ExtResource("4_anim_prop")
+end_frame = 39
+fps = 12.0
+
+[node name="TerrainLayer" type="TileMapLayer" parent="." unique_id=434343694]
+tile_map_data = PackedByteArray("AAAAAAoAAAABAAAAAAAAAAsAAAABAAEAAAAAAAwAAAABAAEAAAAAAA0AAAABAAEAAAAAAA4AAAABAAEAAAABAAoAAAABAAAAAAABAAsAAAABAAEAAAABAAwAAAABAAEAAAABAA0AAAABAAEAAAABAA4AAAABAAEAAAACAAoAAAABAAAAAAACAAsAAAABAAEAAAACAAwAAAABAAEAAAACAA0AAAABAAEAAAACAA4AAAABAAEAAAADAAoAAAABAAAAAAADAAsAAAABAAEAAAADAAwAAAABAAEAAAADAA0AAAABAAEAAAADAA4AAAABAAEAAAAEAAoAAAABAAAAAAAEAAsAAAABAAEAAAAEAAwAAAABAAEAAAAEAA0AAAABAAEAAAAEAA4AAAABAAEAAAAFAAoAAAABAAAAAAAFAAsAAAABAAEAAAAFAAwAAAABAAEAAAAFAA0AAAABAAEAAAAFAA4AAAABAAEAAAAGAAoAAAABAAAAAAAGAAsAAAABAAEAAAAGAAwAAAABAAEAAAAGAA0AAAABAAEAAAAGAA4AAAABAAEAAAAHAAoAAAABAAAAAAAHAAsAAAABAAEAAAAHAAwAAAABAAEAAAAHAA0AAAABAAEAAAAHAA4AAAABAAEAAAAIAAoAAAABAAAAAAAIAAsAAAABAAEAAAAIAAwAAAABAAEAAAAIAA0AAAABAAEAAAAIAA4AAAABAAEAAAAJAAoAAAABAAAAAAAJAAsAAAABAAEAAAAJAAwAAAABAAEAAAAJAA0AAAABAAEAAAAJAA4AAAABAAEAAAAKAAoAAAABAAAAAAAKAAsAAAABAAEAAAAKAAwAAAABAAEAAAAKAA0AAAABAAEAAAAKAA4AAAABAAEAAAALAAoAAAABAAAAAAALAAsAAAABAAEAAAALAAwAAAABAAEAAAALAA0AAAABAAEAAAALAA4AAAABAAEAAAAMAAoAAAABAAAAAAAMAAsAAAABAAEAAAAMAAwAAAABAAEAAAAMAA0AAAABAAEAAAAMAA4AAAABAAEAAAANAAoAAAABAAAAAAANAAsAAAABAAEAAAANAAwAAAABAAEAAAANAA0AAAABAAEAAAANAA4AAAABAAEAAAAOAAoAAAABAAAAAAAOAAsAAAABAAEAAAAOAAwAAAABAAEAAAAOAA0AAAABAAEAAAAOAA4AAAABAAEAAAAPAAoAAAABAAAAAAAPAAsAAAABAAEAAAAPAAwAAAABAAEAAAAPAA0AAAABAAEAAAAPAA4AAAABAAEAAAAQAAoAAAABAAAAAAAQAAsAAAABAAEAAAAQAAwAAAABAAEAAAAQAA0AAAABAAEAAAAQAA4AAAABAAEAAAARAAoAAAABAAAAAAARAAsAAAABAAEAAAARAAwAAAABAAEAAAARAA0AAAABAAEAAAARAA4AAAABAAEAAAASAAoAAAABAAAAAAASAAsAAAABAAEAAAASAAwAAAABAAEAAAASAA0AAAABAAEAAAASAA4AAAABAAEAAAATAAoAAAABAAAAAAATAAsAAAABAAEAAAATAAwAAAABAAEAAAATAA0AAAABAAEAAAATAA4AAAABAAEAAAAUAAoAAAABAAAAAAAUAAsAAAABAAEAAAAUAAwAAAABAAEAAAAUAA0AAAABAAEAAAAUAA4AAAABAAEAAAAVAAoAAAABAAAAAAAVAAsAAAABAAEAAAAVAAwAAAABAAEAAAAVAA0AAAABAAEAAAAVAA4AAAABAAEAAAAWAAoAAAABAAAAAAAWAAsAAAABAAEAAAAWAAwAAAABAAEAAAAWAA0AAAABAAEAAAAWAA4AAAABAAEAAAAXAAoAAAABAAAAAAAXAAsAAAABAAEAAAAXAAwAAAABAAEAAAAXAA0AAAABAAEAAAAXAA4AAAABAAEAAAAYAAoAAAABAAAAAAAYAAsAAAABAAEAAAAYAAwAAAABAAEAAAAYAA0AAAABAAEAAAAYAA4AAAABAAEAAAAZAAoAAAABAAAAAAAZAAsAAAABAAEAAAAZAAwAAAABAAEAAAAZAA0AAAABAAEAAAAZAA4AAAABAAEAAAAaAAkAAAAAAAAAAAAaAAoAAAABAAEAAAAaAAsAAAABAAEAAAAaAAwAAAABAAEAAAAaAA0AAAABAAEAAAAaAA4AAAABAAEAAAAbAAkAAAABAAAAAAAbAAoAAAABAAEAAAAbAAsAAAABAAEAAAAbAAwAAAABAAEAAAAbAA0AAAABAAEAAAAbAA4AAAABAAEAAAAcAAkAAAABAAAAAAAcAAoAAAABAAEAAAAcAAsAAAABAAEAAAAcAAwAAAABAAEAAAAcAA0AAAABAAEAAAAcAA4AAAABAAEAAAAdAAkAAAABAAAAAAAdAAoAAAABAAEAAAAdAAsAAAABAAEAAAAdAAwAAAABAAEAAAAdAA0AAAABAAEAAAAdAA4AAAABAAEAAAAeAAkAAAABAAAAAAAeAAoAAAABAAEAAAAeAAsAAAABAAEAAAAeAAwAAAABAAEAAAAeAA0AAAABAAEAAAAeAA4AAAABAAEAAAAfAAkAAAABAAAAAAAfAAoAAAABAAEAAAAfAAsAAAABAAEAAAAfAAwAAAABAAEAAAAfAA0AAAABAAEAAAAfAA4AAAABAAEAAAAgAAgAAAAAAAAAAAAgAAkAAAABAAEAAAAgAAoAAAABAAEAAAAgAAsAAAABAAEAAAAgAAwAAAABAAEAAAAgAA0AAAABAAEAAAAgAA4AAAABAAEAAAAhAAgAAAABAAAAAAAhAAkAAAABAAEAAAAhAAoAAAABAAEAAAAhAAsAAAABAAEAAAAhAAwAAAABAAEAAAAhAA0AAAABAAEAAAAhAA4AAAABAAEAAAAiAAgAAAABAAAAAAAiAAkAAAABAAEAAAAiAAoAAAABAAEAAAAiAAsAAAABAAEAAAAiAAwAAAABAAEAAAAiAA0AAAABAAEAAAAiAA4AAAABAAEAAAAjAAgAAAABAAAAAAAjAAkAAAABAAEAAAAjAAoAAAABAAEAAAAjAAsAAAABAAEAAAAjAAwAAAABAAEAAAAjAA0AAAABAAEAAAAjAA4AAAABAAEAAAAkAAgAAAABAAAAAAAkAAkAAAABAAEAAAAkAAoAAAABAAEAAAAkAAsAAAABAAEAAAAkAAwAAAABAAEAAAAkAA0AAAABAAEAAAAkAA4AAAABAAEAAAAlAAgAAAABAAAAAAAlAAkAAAABAAEAAAAlAAoAAAABAAEAAAAlAAsAAAABAAEAAAAlAAwAAAABAAEAAAAlAA0AAAABAAEAAAAlAA4AAAABAAEAAAAmAAgAAAACAAAAAAAmAAkAAAABAAEAAAAmAAoAAAABAAEAAAAmAAsAAAABAAEAAAAmAAwAAAABAAEAAAAmAA0AAAABAAEAAAAmAA4AAAABAAEAAAAnAAkAAAABAAAAAAAnAAoAAAABAAEAAAAnAAsAAAABAAEAAAAnAAwAAAABAAEAAAAnAA0AAAABAAEAAAAnAA4AAAABAAEAAAAoAAkAAAABAAAAAAAoAAoAAAABAAEAAAAoAAsAAAABAAEAAAAoAAwAAAABAAEAAAAoAA0AAAABAAEAAAAoAA4AAAABAAEAAAApAAkAAAABAAAAAAApAAoAAAABAAEAAAApAAsAAAABAAEAAAApAAwAAAABAAEAAAApAA0AAAABAAEAAAApAA4AAAABAAEAAAAqAAkAAAABAAAAAAAqAAoAAAABAAEAAAAqAAsAAAABAAEAAAAqAAwAAAABAAEAAAAqAA0AAAABAAEAAAAqAA4AAAABAAEAAAArAAkAAAABAAAAAAArAAoAAAABAAEAAAArAAsAAAABAAEAAAArAAwAAAABAAEAAAArAA0AAAABAAEAAAArAA4AAAABAAEAAAAsAAkAAAACAAAAAAAsAAoAAAABAAEAAAAsAAsAAAABAAEAAAAsAAwAAAABAAEAAAAsAA0AAAABAAEAAAAsAA4AAAABAAEAAAAtAAoAAAABAAAAAAAtAAsAAAABAAEAAAAtAAwAAAABAAEAAAAtAA0AAAABAAEAAAAtAA4AAAABAAEAAAAuAAoAAAABAAAAAAAuAAsAAAABAAEAAAAuAAwAAAABAAEAAAAuAA0AAAABAAEAAAAuAA4AAAABAAEAAAAvAAoAAAABAAAAAAAvAAsAAAABAAEAAAAvAAwAAAABAAEAAAAvAA0AAAABAAEAAAAvAA4AAAABAAEAAAAwAAoAAAABAAAAAAAwAAsAAAABAAEAAAAwAAwAAAABAAEAAAAwAA0AAAABAAEAAAAwAA4AAAABAAEAAAAxAAoAAAABAAYAAAAxAAsAAAABAAcAAAAxAAwAAAABAAcAAAAxAA0AAAABAAcAAAAxAA4AAAABAAcAAAAyAAkAAAAAAAYAAAAyAAoAAAABAAcAAAAyAAsAAAABAAcAAAAyAAwAAAABAAcAAAAyAA0AAAABAAcAAAAyAA4AAAABAAcAAAAzAAkAAAABAAYAAAAzAAoAAAABAAcAAAAzAAsAAAABAAcAAAAzAAwAAAABAAcAAAAzAA0AAAABAAcAAAAzAA4AAAABAAcAAAA0AAkAAAABAAYAAAA0AAoAAAABAAcAAAA0AAsAAAABAAcAAAA0AAwAAAABAAcAAAA0AA0AAAABAAcAAAA0AA4AAAABAAcAAAA1AAkAAAABAAYAAAA1AAoAAAABAAcAAAA1AAsAAAABAAcAAAA1AAwAAAABAAcAAAA1AA0AAAABAAcAAAA1AA4AAAABAAcAAAA2AAkAAAABAAYAAAA2AAoAAAABAAcAAAA2AAsAAAABAAcAAAA2AAwAAAABAAcAAAA2AA0AAAABAAcAAAA2AA4AAAABAAcAAAA3AAkAAAABAAYAAAA3AAoAAAABAAcAAAA3AAsAAAABAAcAAAA3AAwAAAABAAcAAAA3AA0AAAABAAcAAAA3AA4AAAABAAcAAAA4AAgAAAAAAAYAAAA4AAkAAAABAAcAAAA4AAoAAAABAAcAAAA4AAsAAAABAAcAAAA4AAwAAAABAAcAAAA4AA0AAAABAAcAAAA4AA4AAAABAAcAAAA5AAgAAAABAAYAAAA5AAkAAAABAAcAAAA5AAoAAAABAAcAAAA5AAsAAAABAAcAAAA5AAwAAAABAAcAAAA5AA0AAAABAAcAAAA5AA4AAAABAAcAAAA6AAgAAAABAAYAAAA6AAkAAAABAAcAAAA6AAoAAAABAAcAAAA6AAsAAAABAAcAAAA6AAwAAAABAAcAAAA6AA0AAAABAAcAAAA6AA4AAAABAAcAAAA7AAgAAAABAAYAAAA7AAkAAAABAAcAAAA7AAoAAAABAAcAAAA7AAsAAAABAAcAAAA7AAwAAAABAAcAAAA7AA0AAAABAAcAAAA7AA4AAAABAAcAAAA8AAgAAAABAAYAAAA8AAkAAAABAAcAAAA8AAoAAAABAAcAAAA8AAsAAAABAAcAAAA8AAwAAAABAAcAAAA8AA0AAAABAAcAAAA8AA4AAAABAAcAAAA9AAgAAAABAAYAAAA9AAkAAAABAAcAAAA9AAoAAAABAAcAAAA9AAsAAAABAAcAAAA9AAwAAAABAAcAAAA9AA0AAAABAAcAAAA9AA4AAAABAAcAAAA+AAgAAAABAAYAAAA+AAkAAAABAAcAAAA+AAoAAAABAAcAAAA+AAsAAAABAAcAAAA+AAwAAAABAAcAAAA+AA0AAAABAAcAAAA+AA4AAAABAAcAAAA/AAgAAAACAAYAAAA/AAkAAAABAAcAAAA/AAoAAAABAAcAAAA/AAsAAAABAAcAAAA/AAwAAAABAAcAAAA/AA0AAAABAAcAAAA/AA4AAAABAAcAAABAAAkAAAABAAYAAABAAAoAAAABAAcAAABAAAsAAAABAAcAAABAAAwAAAABAAcAAABAAA0AAAABAAcAAABAAA4AAAABAAcAAABBAAkAAAABAAYAAABBAAoAAAABAAcAAABBAAsAAAABAAcAAABBAAwAAAABAAcAAABBAA0AAAABAAcAAABBAA4AAAABAAcAAABCAAkAAAABAAYAAABCAAoAAAABAAcAAABCAAsAAAABAAcAAABCAAwAAAABAAcAAABCAA0AAAABAAcAAABCAA4AAAABAAcAAABDAAkAAAABAAYAAABDAAoAAAABAAcAAABDAAsAAAABAAcAAABDAAwAAAABAAcAAABDAA0AAAABAAcAAABDAA4AAAABAAcAAABEAAkAAAACAAYAAABEAAoAAAABAAcAAABEAAsAAAABAAcAAABEAAwAAAABAAcAAABEAA0AAAABAAcAAABEAA4AAAABAAcAAABFAAoAAAABAAYAAABFAAsAAAABAAcAAABFAAwAAAABAAcAAABFAA0AAAABAAcAAABFAA4AAAABAAcAAABGAAoAAAABAAYAAABGAAsAAAABAAcAAABGAAwAAAABAAcAAABGAA0AAAABAAcAAABGAA4AAAABAAcAAABHAAoAAAABAAYAAABHAAsAAAABAAcAAABHAAwAAAABAAcAAABHAA0AAAABAAcAAABHAA4AAAABAAcAAABIAAoAAAABAAAAAABIAAsAAAABAAEAAABIAAwAAAABAAEAAABIAA0AAAABAAEAAABIAA4AAAABAAEAAABJAAoAAAAGAAUAAABJAAsAAAACAAEAAABJAAwAAAACAAEAAABJAA0AAAABAAEAAABJAA4AAAABAAEAAABKAA0AAAABAAAAAABKAA4AAAABAAEAAABLAA0AAAABAAAAAABLAA4AAAABAAEAAABMAA0AAAABAAAAAABMAA4AAAABAAEAAABNAA0AAAABAAAAAABNAA4AAAABAAEAAABOAA0AAAABAAAAAABOAA4AAAABAAEAAABPAA0AAAABAAAAAABPAA4AAAABAAEAAABQAA0AAAABAAAAAABQAA4AAAABAAEAAABRAA0AAAABAAAAAABRAA4AAAABAAEAAABSAA0AAAABAAAAAABSAA4AAAABAAEAAABTAA0AAAABAAAAAABTAA4AAAABAAEAAABUAA0AAAABAAAAAABUAA4AAAABAAEAAABVAAoAAAAAAAAAAABVAAsAAAAAAAEAAABVAAwAAAAAAAEAAABVAA0AAAABAAEAAABVAA4AAAABAAEAAABWAAoAAAABAAAAAABWAAsAAAABAAEAAABWAAwAAAABAAEAAABWAA0AAAABAAEAAABWAA4AAAABAAEAAABXAAoAAAABAAAAAABXAAsAAAABAAEAAABXAAwAAAABAAEAAABXAA0AAAABAAEAAABXAA4AAAABAAEAAABYAAoAAAABAAAAAABYAAsAAAABAAEAAABYAAwAAAABAAEAAABYAA0AAAABAAEAAABYAA4AAAABAAEAAABZAAoAAAABAAAAAABZAAsAAAABAAEAAABZAAwAAAABAAEAAABZAA0AAAABAAEAAABZAA4AAAABAAEAAAASAAcAAAAGAAUAAAATAAcAAAAHAAUAAAAUAAcAAAAHAAUAAAAVAAcAAAAHAAUAAAAWAAcAAAAIAAUAAAAcAAYAAAAGAAUAAAAdAAYAAAAHAAUAAAAeAAYAAAAHAAUAAAAfAAYAAAAHAAUAAAAgAAYAAAAIAAUAAAAkAAUAAAAGAAUAAAAlAAUAAAAHAAUAAAAmAAUAAAAHAAUAAAAnAAUAAAAHAAUAAAAoAAUAAAAHAAUAAAApAAUAAAAIAAUAAAAtAAcAAAAGAAUAAAAuAAcAAAAHAAUAAAAvAAcAAAAHAAUAAAAwAAcAAAAIAAUAAAA4AAUAAAAGAAsAAAA5AAUAAAAHAAsAAAA6AAUAAAAHAAsAAAA7AAUAAAAHAAsAAAA8AAUAAAAHAAsAAAA9AAUAAAAIAAsAAABKAAoAAAAHAAUAAABLAAoAAAAHAAUAAABMAAoAAAAIAAUAAABPAAkAAAAGAAUAAABQAAkAAAAHAAUAAABRAAkAAAAHAAUAAABSAAkAAAAIAAUAAAA=")
+tile_set = ExtResource("2_tileset")
+script = ExtResource("3_map_builder")
+
+[node name="LakeWater" type="Node2D" parent="." unique_id=1688787599]
+z_index = 12
+
+[node name="PropsForeground" type="Node2D" parent="." unique_id=771110023]
+z_index = 15
+
+[node name="WheatVillage" type="Sprite2D" parent="PropsForeground" unique_id=174248798]
+position = Vector2(170, 304)
+texture = ExtResource("32_wheat")
+
+[node name="TallGrassVillage" type="Sprite2D" parent="PropsForeground" unique_id=24665386]
+position = Vector2(760, 304)
+texture = ExtResource("31_tall_grass")
+
+[node name="TallGrassForest" type="Sprite2D" parent="PropsForeground" unique_id=1346918607]
+position = Vector2(1140, 240)
+texture = ExtResource("31_tall_grass")
+
+[node name="TallGrassLake" type="Sprite2D" parent="PropsForeground" unique_id=67675606]
+position = Vector2(2265, 304)
+texture = ExtResource("31_tall_grass")
+
+[node name="WorldBounds" type="StaticBody2D" parent="." unique_id=16570766]
+
+[node name="LeftWall" type="CollisionShape2D" parent="WorldBounds" unique_id=1742264520]
+position = Vector2(8, 200)
+shape = SubResource("WorldBoundaryShape2D_left")
+
+[node name="RightWall" type="CollisionShape2D" parent="WorldBounds" unique_id=2022648904]
+position = Vector2(2872, 200)
+shape = SubResource("WorldBoundaryShape2D_right")
+
+[node name="Player" parent="." unique_id=800898560 instance=ExtResource("5_player")]
+position = Vector2(220, 300)
+
+[node name="HinataNPC" parent="." unique_id=595561361 instance=ExtResource("42_hinata_npc")]
+position = Vector2(305, 320)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1563959026]
+
+[node name="Goblin1" parent="Enemies" unique_id=451854109 instance=ExtResource("40_enemy")]
+position = Vector2(930, 286)
+patrol_distance = 70.0
+
+[node name="Mushroom1" parent="Enemies" unique_id=1743000812 instance=ExtResource("40_enemy")]
+position = Vector2(1140, 254)
+enemy_type = "mushroom"
+patrol_distance = 65.0
+
+[node name="Goblin2" parent="Enemies" unique_id=1924714110 instance=ExtResource("40_enemy")]
+position = Vector2(1380, 286)
+patrol_distance = 75.0
+
+[node name="Mushroom2" parent="Enemies" unique_id=789989022 instance=ExtResource("40_enemy")]
+position = Vector2(1690, 286)
+enemy_type = "mushroom"
+difficulty_scale = 1.1
+patrol_distance = 60.0
+
+[node name="Skeleton1" parent="Enemies" unique_id=937171895 instance=ExtResource("40_enemy")]
+position = Vector2(1940, 254)
+enemy_type = "skeleton"
+patrol_distance = 70.0
+
+[node name="FlyingEye1" parent="Enemies" unique_id=201080186 instance=ExtResource("40_enemy")]
+position = Vector2(2230, 230)
+enemy_type = "flying_eye"
+patrol_distance = 90.0
+
+[node name="RightPortal" type="Area2D" parent="." unique_id=1918028207]
+position = Vector2(2852, 240)
+script = ExtResource("41_portal")
+target_scene = "res://scenes/world/autumn_map.tscn"
+label_text = "MAP 2: RUNG MUA THU ->"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightPortal" unique_id=123526937]
+shape = SubResource("RectangleShape2D_portal")
+
+[node name="ForbiddenPortal" type="Area2D" parent="."]
+position = Vector2(1960, 224)
+script = ExtResource("41_portal")
+target_scene = "res://scenes/world/forbidden_realm.tscn"
+spawn_side = "left"
+label_text = "[E] Cam Dia Tim (Map 4)"
+require_interact = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ForbiddenPortal"]
+shape = SubResource("RectangleShape2D_portal")
+
+[node name="HUD" parent="." unique_id=1818004601 instance=ExtResource("6_hud")]

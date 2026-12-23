@@ -1,0 +1,227 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://scripts/world_controller.gd" id="1_ctrl"]
+[ext_resource type="TileSet" path="res://resources/main_tileset.tres" id="2_tileset"]
+[ext_resource type="Script" path="res://scripts/map_builder.gd" id="3_builder"]
+[ext_resource type="Script" path="res://scripts/animated_prop.gd" id="4_anim"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy.tscn" id="7_enemy"]
+[ext_resource type="Script" path="res://scripts/map_portal.gd" id="8_portal"]
+[ext_resource type="Texture2D" path="res://assets/map2/bg/b173.png" id="9_sky"]
+[ext_resource type="Texture2D" path="res://assets/map2/bg/b172.png" id="10_far"]
+[ext_resource type="Texture2D" path="res://assets/map2/bg/b171.png" id="11_mid"]
+[ext_resource type="Texture2D" path="res://assets/map2/bg/b170.png" id="12_near"]
+[ext_resource type="Texture2D" path="res://assets/props/large_pine_tree.png" id="13_pine"]
+[ext_resource type="Texture2D" path="res://assets/props/birch_1.png" id="14_birch"]
+[ext_resource type="Texture2D" path="res://assets/props/large_tent.png" id="15_tent"]
+[ext_resource type="Texture2D" path="res://assets/props/tall_grass.png" id="16_grass"]
+[ext_resource type="Texture2D" path="res://assets/props/ores.png" id="17_ores"]
+[ext_resource type="Texture2D" path="res://assets/animated/campfire_sheet.png" id="18_campfire"]
+[ext_resource type="Texture2D" path="res://assets/animated/torch.png" id="19_torch"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_left"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_right"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_portal"]
+size = Vector2(44, 240)
+
+[node name="Map5Meadow" type="Node2D"]
+script = ExtResource("1_ctrl")
+map_title = "MAP 5: THAO NGUYEN NUI DA (LD 2)"
+left_spawn = Vector2(110, 300)
+right_spawn = Vector2(2760, 300)
+
+[node name="ParallaxBackground" type="Node2D" parent="."]
+
+[node name="SkyLayer" type="Parallax2D" parent="ParallaxBackground"]
+z_index = -60
+scroll_scale = Vector2(0.05, 0.04)
+repeat_size = Vector2(416, 0)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/SkyLayer"]
+position = Vector2(0, -30)
+texture = ExtResource("9_sky")
+centered = false
+
+[node name="FarLayer" type="Parallax2D" parent="ParallaxBackground"]
+z_index = -45
+scroll_scale = Vector2(0.18, 0.08)
+repeat_size = Vector2(336, 0)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FarLayer"]
+position = Vector2(0, 48)
+texture = ExtResource("10_far")
+centered = false
+
+[node name="MidLayer" type="Parallax2D" parent="ParallaxBackground"]
+z_index = -32
+scroll_scale = Vector2(0.32, 0.12)
+repeat_size = Vector2(832, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/MidLayer"]
+position = Vector2(0, 160)
+texture = ExtResource("11_mid")
+centered = false
+
+[node name="NearLayer" type="Parallax2D" parent="ParallaxBackground"]
+z_index = -20
+scroll_scale = Vector2(0.5, 0.18)
+repeat_size = Vector2(336, 0)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/NearLayer"]
+position = Vector2(0, 62)
+texture = ExtResource("12_near")
+centered = false
+
+[node name="PropsBehind" type="Node2D" parent="."]
+z_index = -5
+
+[node name="Tent1" type="Sprite2D" parent="PropsBehind"]
+position = Vector2(250, 256)
+texture = ExtResource("15_tent")
+
+[node name="Pine1" type="Sprite2D" parent="PropsBehind"]
+position = Vector2(680, 200)
+texture = ExtResource("13_pine")
+
+[node name="Birch1" type="Sprite2D" parent="PropsBehind"]
+position = Vector2(1180, 200)
+texture = ExtResource("14_birch")
+
+[node name="OreGold" type="Sprite2D" parent="PropsBehind"]
+position = Vector2(1420, 224)
+texture = ExtResource("17_ores")
+region_enabled = true
+region_rect = Rect2(0, 64, 64, 64)
+
+[node name="Pine2" type="Sprite2D" parent="PropsBehind"]
+position = Vector2(1920, 200)
+texture = ExtResource("13_pine")
+
+[node name="Birch2" type="Sprite2D" parent="PropsBehind"]
+position = Vector2(2460, 264)
+texture = ExtResource("14_birch")
+
+[node name="AnimatedProps" type="Node2D" parent="."]
+z_index = -2
+
+[node name="Campfire1" type="Sprite2D" parent="AnimatedProps"]
+position = Vector2(320, 304)
+texture = ExtResource("18_campfire")
+hframes = 5
+vframes = 8
+script = ExtResource("4_anim")
+start_frame = 0
+end_frame = 39
+fps = 12.0
+
+[node name="Torch1" type="Sprite2D" parent="AnimatedProps"]
+position = Vector2(1340, 240)
+texture = ExtResource("19_torch")
+hframes = 6
+vframes = 4
+frame = 6
+script = ExtResource("4_anim")
+start_frame = 6
+end_frame = 11
+fps = 9.0
+
+[node name="TerrainLayer" type="TileMapLayer" parent="."]
+z_index = 0
+tile_set = ExtResource("2_tileset")
+script = ExtResource("3_builder")
+map_preset = "meadow"
+
+[node name="PropsForeground" type="Node2D" parent="."]
+z_index = 15
+
+[node name="Grass1" type="Sprite2D" parent="PropsForeground"]
+position = Vector2(460, 304)
+texture = ExtResource("16_grass")
+
+[node name="Grass2" type="Sprite2D" parent="PropsForeground"]
+position = Vector2(1740, 272)
+texture = ExtResource("16_grass")
+
+[node name="WorldBounds" type="StaticBody2D" parent="."]
+
+[node name="LeftWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(4, 200)
+shape = SubResource("WorldBoundaryShape2D_left")
+
+[node name="RightWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(2876, 200)
+shape = SubResource("WorldBoundaryShape2D_right")
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+position = Vector2(110, 300)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Goblin1" parent="Enemies" instance=ExtResource("7_enemy")]
+position = Vector2(640, 286)
+enemy_type = "goblin"
+difficulty_scale = 2.2
+patrol_distance = 80.0
+
+[node name="Mushroom1" parent="Enemies" instance=ExtResource("7_enemy")]
+position = Vector2(960, 286)
+enemy_type = "mushroom"
+difficulty_scale = 2.2
+patrol_distance = 75.0
+
+[node name="FlyingEye1" parent="Enemies" instance=ExtResource("7_enemy")]
+position = Vector2(1300, 205)
+enemy_type = "flying_eye"
+difficulty_scale = 2.25
+patrol_distance = 95.0
+
+[node name="Skeleton1" parent="Enemies" instance=ExtResource("7_enemy")]
+position = Vector2(1680, 286)
+enemy_type = "skeleton"
+difficulty_scale = 2.3
+patrol_distance = 80.0
+is_elite = true
+
+[node name="Goblin2" parent="Enemies" instance=ExtResource("7_enemy")]
+position = Vector2(2040, 286)
+enemy_type = "goblin"
+difficulty_scale = 2.3
+patrol_distance = 80.0
+
+[node name="Skeleton2" parent="Enemies" instance=ExtResource("7_enemy")]
+position = Vector2(2420, 318)
+enemy_type = "skeleton"
+difficulty_scale = 2.35
+patrol_distance = 80.0
+is_elite = true
+
+[node name="LeftPortal" type="Area2D" parent="."]
+position = Vector2(28, 240)
+script = ExtResource("8_portal")
+target_scene = "res://scenes/world/forbidden_realm.tscn"
+spawn_side = "right"
+label_text = "<- MAP 4: CAM DIA TIM"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftPortal"]
+shape = SubResource("RectangleShape2D_portal")
+
+[node name="RightPortal" type="Area2D" parent="."]
+position = Vector2(2852, 240)
+script = ExtResource("8_portal")
+target_scene = "res://scenes/world/map_6_emerald.tscn"
+spawn_side = "left"
+label_text = "MAP 6: DOI NGOC BICH ->"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightPortal"]
+shape = SubResource("RectangleShape2D_portal")
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
